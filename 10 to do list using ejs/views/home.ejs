@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        form {
+            max-width: 400px;
+            margin: 20px auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        form input[type="text"] {
+            width: 95%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        form button {
+            width: 100%;
+            padding: 10px;
+            background: #ead91b;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        table {
+            width: 80%;
+            margin: 30px auto;
+            border-collapse: collapse;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        th,
+        td {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #2196F3;
+            color: white;
+        }
+        
+        a button {
+            background: #2196F3;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        a button:hover {
+            background: #0b7dda;
+        }
+    </style>
+</head>
+
+<body>
+    <form method="post" action="/add">
+        <input type="text" name="note" placeholder="Take a note" />
+        <br />
+        <br />
+        <button type="submit">Submit</button>
+    </form>
+
+    <table>
+        <thead>
+           <tr>
+             <th>No.</th>
+            <th>Your Note</th>
+            <th>Action</th>
+           </tr>
+        </thead>
+
+        <tbody>
+            <% data.map((note,i)=>{ %>
+                <tr>
+                    <td>
+                        <%= i+1 %>
+                    </td>
+                    <td>
+                        <%= note.note %>
+                    </td>
+                    <td>
+                        <a href="/delete/<%= i %>"><button>Delete</button></a>
+                        <a href="/edit/<%= i %>"><button>Edit</button></a>
+                    </td>
+                </tr>
+                <% }) %>
+
+        </tbody>
+    </table>
+</body>
+
+</html>
